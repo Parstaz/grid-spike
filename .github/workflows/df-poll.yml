@@ -1,24 +1,29 @@
 name: df-poll
+# Hourly cron proved unreliable (5 fires in ~43h on 2026-11-26..28), so each run loops: poll every 15 min
+# for ~5h45m, committing each snapshot. Cron every 2h restarts it; concurrency queues one run behind the active one.
 on:
-  schedule: [{ cron: "7 * * * *" }]
+  schedule: [{ cron: "7 */2 * * *" }]
   workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: df-poll, cancel-in-progress: false }
 jobs:
   poll:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
         with: { path: src }
       - uses: actions/checkout@v4
         with: { ref: df-poll, path: poll }
-      - name: Snapshot DF
+      - name: Poll loop
         env: { EIA_API_KEY: "${{ secrets.EIA_API_KEY }}" }
         run: |
-          echo "{\"run_id\": \"${{ github.run_id }}\", \"event\": \"${{ github.event_name }}\", \"started_utc\": \"$(date -u +%FT%TZ)\"}" >> poll/runs.jsonl
-          python3 src/scripts/s4_df_poll.py poll/snapshots
-      - name: Commit
-        run: |
           cd poll && git config user.name df-poll-bot && git config user.email actions@users.noreply.github.com
-          git add -A && git commit -qm "df snapshot $(date -u +%FT%TZ)" && for i in 1 2 3; do git push && break || (git pull --rebase -q && sleep 5); done
+          echo "{\"run_id\": \"${{ github.run_id }}\", \"event\": \"${{ github.event_name }}\", \"started_utc\": \"$(date -u +%FT%TZ)\"}" >> runs.jsonl
+          end=$(( $(date +%s) + 345*60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            python3 ../src/scripts/s4_df_poll.py snapshots || echo "poll script error"
+            git add -A && git commit -qm "df snapshot $(date -u +%FT%TZ)" || true
+            for i in 1 2 3; do git pull --rebase -q && git push -q && break || sleep 5; done
+            sleep 900
+          done
