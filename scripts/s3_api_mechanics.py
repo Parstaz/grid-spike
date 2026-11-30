@@ -17,12 +17,13 @@ res["length_10000_probe"] = {"returned": len(r["response"].get("data", [])), "wa
 # UTC check: same ISNE D, hourly (UTC) vs local-hourly
 day = (now - pd.Timedelta("3D")).strftime("%Y-%m-%d")
 u, _ = fetch(["D"], f"{day}T00", f"{day}T23", ["ISNE"], "hourly")
-lh, _ = fetch(["D"], f"{day}T00", f"{day}T23", ["ISNE"], "local-hourly")
-lh["utc_from_local"] = pd.to_datetime(lh.period.str[:13] + ":00" + lh.period.str[13:] + ":00", utc=True).dt.tz_localize(None) if lh.period.str.len().iloc[0] > 13 else None
+lh, _ = fetch(["D"], f"{day}T00-05", f"{day}T23-05", ["ISNE"], "local-hourly")  # local-hourly needs an offset suffix; bare T00 -> HTTP 500
+lh["utc_from_local"] = pd.to_datetime(lh.period.str[:13] + ":00" + lh.period.str[13:] + ":00", utc=True).dt.tz_localize(None)
 u["utc"] = pd.to_datetime(u.period)
 m = u.merge(lh, left_on="utc", right_on="utc_from_local", suffixes=("_utc", "_local"))
 res["utc_check"] = {"hourly_period_sample": u.period.head(2).tolist(), "local_hourly_period_sample": lh.period.head(2).tolist(),
                     "matched_hours": len(m), "values_equal": bool((m.value_utc == m.value_local).all()) if len(m) else None}
+json.dump(res, open(os.path.join(ROOT, "out", "s3_api_mechanics.json"), "w"), indent=1, default=str)  # save before the optional part
 # timezone per BA: EIA-930 reference table
 x = requests.get("https://www.eia.gov/electricity/930-content/EIA930_Reference_Tables.xlsx", timeout=60).content
 ref = pd.read_excel(io.BytesIO(x), sheet_name=None)

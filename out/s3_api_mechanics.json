@@ -1,0 +1,95 @@
+{
+ "window_utc": [
+  "2026-10-29T20",
+  "2026-12-01T20"
+ ],
+ "rows": 95938,
+ "respondents": 67,
+ "http_requests": 20,
+ "pages": 20,
+ "total_seconds": 10.2,
+ "median_req_s": 0.495,
+ "max_req_s": 0.55,
+ "non200": [],
+ "warnings": [],
+ "columns": [
+  "period",
+  "respondent",
+  "respondent-name",
+  "type",
+  "type-name",
+  "value",
+  "value-units"
+ ],
+ "period_example": "2026-10-29T20",
+ "length_10000_probe": {
+  "returned": 5000,
+  "warnings": null
+ },
+ "utc_check": {
+  "hourly_period_sample": [
+   "2026-11-25T00",
+   "2026-11-25T01"
+  ],
+  "local_hourly_period_sample": [
+   "2026-11-25T00-05",
+   "2026-11-25T01-05"
+  ],
+  "matched_hours": 19,
+  "values_equal": true
+ },
+ "reference_sheets": {
+  "BAs": [
+   "BA Code",
+   "BA Name",
+   "Time Zone",
+   "Region/Country Code",
+   "Region/Country Name",
+   "Generation Only BA",
+   "Demand by BA Subregion",
+   "U.S. BA",
+   "Active BA",
+   "Activation Date",
+   "Retirement Date"
+  ],
+  "Regions": [
+   "Region/Country Code",
+   "Region/Country Name",
+   "Time Zone"
+  ],
+  "BA Subregions": [
+   "BA Code",
+   "BA Name",
+   "BA Subregion Code",
+   "BA Subregion Name",
+   "Active Subregion",
+   "Activation Date",
+   "Retirement Date"
+  ],
+  "BA Connections": [
+   "BA Code",
+   "BA Name",
+   "Directly Interconnected BA Code",
+   "Directly Interconnected BA Name",
+   "Country of Foreign Directly Interconnected BA",
+   "Active Connection",
+   "Activation Date",
+   "Retirement Date"
+  ],
+  "Energy Sources": [
+   "Energy Source Code",
+   "Energy Source Name"
+  ],
+  "Date Energy Sources Available": [
+   "BA Code",
+   "BA Name",
+   "Date Reflecting New Energy Sources*",
+   "Unnamed: 3",
+   "* List of New Energy Sources",
+   "Energy Source Code"
+  ],
+  "Notes": [
+   "Notes"
+  ]
+ }
+}
