@@ -1,0 +1,33 @@
+{
+ "B_all_files": {
+  "files": 2,
+  "cells_changed_core": 6046,
+  "by_col": {
+   "D": 1995,
+   "NG": 1940,
+   "TI": 1518,
+   "DF": 593
+  },
+  "by_kind": {
+   "null->value": 3937,
+   "value->value": 2109
+  },
+  "earliest_changed_utc": "2026-10-15 19:00:00",
+  "age_of_changed_hours_days_quantiles": {
+   "0.0": -0.4,
+   "0.1": -0.2,
+   "0.5": 0.4,
+   "0.9": 8.3,
+   "0.99": 40.3,
+   "1.0": 42.1
+  },
+  "pct_changed_older_than": {
+   ">2d": 27.4,
+   ">7d": 12.3,
+   ">30d": 4.9,
+   ">90d": 0.0,
+   ">365d": 0.0
+  },
+  "D_adj_cells_changed": 1994
+ }
+}
